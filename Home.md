@@ -31,6 +31,12 @@ Welcome to the bigsimr wiki!
 * The master branch should only contain the code necessary for the user and to pass CRAN checks
   * Extra stuff in the master branch must have a rule in the `.Rbuildignore` file
   * notebooks and scratch code should go in the develop branch or personal branches
+* For clarity (and CRAN), external (imported) and non base R functions must be prefixed with their namespace
+  * If an external package `PKG` is being used, you must first call `usethis::use_package("PKG")` so that it gets added to the imports in DESCRIPTION
+  * Examples of when to use namespaces:
+    * `stats::rnorm()`
+    * `utils::combn()`
+    * `mvnfast::rmvn()`
 
 ### Coding Philosophy
 
@@ -49,7 +55,9 @@ Welcome to the bigsimr wiki!
   * This also has utility when it comes to documentation; related functions can be grouped with `starts_with()` (see `./pkgdown/_pkgdown.yml`)
 * Each primary function should be placed in its own file
   * Any utility functions that it depends on must be placed in the same file
-  * It is recommended to use 'dot' naming for these utility functions (e.g. `.set_omega <- function(...)`) because dot functions are generally not exported for the user 
+  * It is recommended to use 'dot' naming for these utility functions (e.g. `.set_omega <- function(...)`) because dot functions are generally not exported for the user
+* Closely related functions may be placed in the same file
+  * Make sure the file name is indicative of all functions that it contains
 
 ### Documentation (via roxygen2)
 
@@ -85,4 +93,3 @@ See [object documentation](https://r-pkgs.org/man.html). `@import` and `@importF
 
 Please submit issues [here](https://github.com/SchisslerGroup/bigsimr/issues) with the appropriate tags
 
-## 
