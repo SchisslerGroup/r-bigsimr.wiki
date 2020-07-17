@@ -32,6 +32,7 @@ Welcome to the bigsimr wiki!
   * Extra stuff in the master branch must have a rule in the `.Rbuildignore` file
   * notebooks and scratch code should go in the develop branch or personal branches
 
+
 ### Coding Philosophy
 
 * Functions should do one (small) thing and do it well
@@ -40,6 +41,16 @@ Welcome to the bigsimr wiki!
   * Comments should provide _extra_ information that cannot be inferred from the code
   * If the code does not clearly describe what it does, then the code should be re-written so that it does
 * Writing good tests now can save a lot of time later (see the Testing section)
+
+#### File and Function Naming
+
+* Principal functions (like `rvec`) should be either self-explanatory or follow a common convention
+* Functions that can be grouped together should be prefixed by what they have in common
+  * E.g. many of the functions that act on or produce correlations are prefixed with `cor_`
+  * This also has utility when it comes to documentation; related functions can be grouped with `starts_with()` (see `./pkgdown/_pkgdown.yml`)
+* Each primary function should be placed in its own file
+  * Any utility functions that it depends on must be placed in the same file
+  * It is recommended to use 'dot' naming for these utility functions (e.g. `.set_omega <- function(...)`) because dot functions are generally not exported for the user 
 
 ### Testing
 
