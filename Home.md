@@ -32,7 +32,6 @@ Welcome to the bigsimr wiki!
   * Extra stuff in the master branch must have a rule in the `.Rbuildignore` file
   * notebooks and scratch code should go in the develop branch or personal branches
 
-
 ### Coding Philosophy
 
 * Functions should do one (small) thing and do it well
@@ -52,6 +51,24 @@ Welcome to the bigsimr wiki!
   * Any utility functions that it depends on must be placed in the same file
   * It is recommended to use 'dot' naming for these utility functions (e.g. `.set_omega <- function(...)`) because dot functions are generally not exported for the user 
 
+### Documentation (via roxygen2)
+
+See [object documentation](https://r-pkgs.org/man.html). `@import` and `@importFrom` statements are required so that the NAMESPACE file gets updated when calling `devtools::document()`.
+
+* Every primary function must have full documentation
+  * A description of what the function does (including what it takes in and returns)
+  * A description for each argument (`@param`)
+  * A description of what the function returns (`@return`)
+  * At least one example (`@example`)
+  * Any necessary imports (`@import`, `@importFrom`) <- this is for updating the NAMESPACE file
+  * An export statement (`@export`)
+* Secondary functions can be minimally documented
+  * A short description of what the function does
+  * A description for each argument (`@param`)
+  * Any necessary imports (`@import`, `@importFrom`)
+  * An export statement (`@export`)
+* Utility (not exported) functions must have import statements (`@import`, `@importFrom`)
+
 ### Testing
 
 * Write tests early and check tests often
@@ -63,7 +80,6 @@ Welcome to the bigsimr wiki!
     * positive definite
     * ones in the diagonal
     * all values in the range [-1, 1]
-* 
 
 ## Issues
 
